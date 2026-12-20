@@ -19,11 +19,6 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true);
-
-    const stored = localStorage.getItem('theme');
-    if (stored === 'light' || stored === 'dark') {
-      setTheme(stored);
-    }
   }, []);
 
   useEffect(() => {
@@ -34,8 +29,6 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     root.classList.toggle('dark', theme === 'dark');
     root.style.colorScheme = theme;
     root.style.transition = 'background-color 0.3s ease, color 0.3s ease';
-
-    localStorage.setItem('theme', theme);
   }, [theme, mounted]);
 
   const toggleTheme = () => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));

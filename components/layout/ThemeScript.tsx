@@ -1,15 +1,13 @@
 export default function ThemeScript() {
   const script = `
     (function() {
-      var theme = 'dark';
       try {
-        var stored = localStorage.getItem('theme');
-        if (stored === 'light' || stored === 'dark') theme = stored;
+        localStorage.removeItem('theme');
       } catch (e) {}
       var root = document.documentElement;
-      root.setAttribute('data-theme', theme);
-      root.classList.toggle('dark', theme === 'dark');
-      root.style.colorScheme = theme;
+      root.setAttribute('data-theme', 'dark');
+      root.classList.add('dark');
+      root.style.colorScheme = 'dark';
     })();
   `;
 
