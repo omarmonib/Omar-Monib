@@ -3,11 +3,15 @@
 @plugin "tailwindcss-animate";
 @import 'tw-animate-css';
 
+/* dark: variants follow the visitor's chosen theme, not the OS setting */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
 /* ===============================
    ROOT VARIABLES (LIGHT MODE)
 ================================ */
 
 :root {
+  color-scheme: light;
   --radius: 0.75rem;
   --background: #ffffff;
   --background-secondary: #f1f5f9;
@@ -42,6 +46,7 @@
 
 .dark,
 [data-theme='dark'] {
+  color-scheme: dark;
   --background: #0f172a;
   --background-secondary: #1e293b;
   --foreground: #f1f5f9;
