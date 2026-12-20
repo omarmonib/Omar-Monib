@@ -83,6 +83,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
+  themeColor: '#0f172a',
 };
 
 const jsonLd = {
@@ -112,7 +113,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html data-scroll-behavior="smooth" lang="en" suppressHydrationWarning>
+    <html lang="en" data-theme="dark" className="dark" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <ThemeScript />
         <script
